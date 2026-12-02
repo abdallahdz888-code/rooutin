@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#A8C5A0"><title>روتيني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EFE3;--card:#fff;--g:#A8C5A0;--g2:#DDE8D5;--b:#E9DFC9;--t:#2F3E34;--m:#6b7a6f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1f2621;--card:#2a332d;--g:#7fa077;--g2:#34423a;--b:#3a4439;--t:#e8efe6;--m:#9fb0a2}}
+:root[data-theme=dark]{--bg:#1f2621;--card:#2a332d;--g:#7fa077;--g2:#34423a;--b:#3a4439;--t:#e8efe6;--m:#9fb0a2}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,Tahoma,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:700;font-size:20px}
+main{padding:0 14px 150px}nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--m);font:inherit;font-size:10.5px;padding:7px 0}nav button b{display:block;font-size:20px}nav .on{color:var(--t);font-weight:700;background:var(--g2)}
+.c{background:var(--card);border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0001}.c h3{margin:0 0 6px;font-size:15px}
+.r{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--b)}.r:last-child{border:0}.r>span{flex:1}.m{color:var(--m);font-size:12px}
+.bar{height:8px;background:var(--g2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.chip{display:inline-block;padding:5px 12px;margin:2px;border-radius:20px;background:var(--b);font-size:13px;border:0;color:var(--t);font-family:inherit}.chip.on{background:var(--g)}
+.fab{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom,0px));inset-inline-start:16px;width:54px;height:54px;border-radius:50%;border:0;background:var(--g);color:var(--t);font-size:28px;box-shadow:0 3px 8px #0003}
+button.s{border:0;background:var(--g2);color:var(--t);border-radius:10px;padding:5px 9px;font-family:inherit}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--b);border-radius:10px;background:var(--bg);color:var(--t);font-family:inherit;font-size:15px;margin:3px 0 8px}
+input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#6f9a66}input[type=color]{height:40px;padding:2px}
+.ov{position:fixed;inset:0;background:#0006;display:flex;align-items:flex-end;z-index:9}.ov>div{background:var(--card);width:100%;max-height:85%;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+.tb{overflow-x:auto;white-space:nowrap}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--b);padding:8px;min-width:80px;font-size:13px}th{background:var(--g2)}
+#toast{position:fixed;bottom:130px;inset-inline:16px;background:var(--t);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;justify-content:space-between;z-index:10}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+</style></head><body><header><span id="ttl"></span><button class="s" onclick="settings()">⚙️</button></header><main id="m"></main><button class="fab" id="fab" onclick="add()">＋</button><div id="toast"></div>
+<nav id="nav"></nav>
+<script>
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const T=iso(),uid=()=>Math.random().toString(36).slice(2,9),DN=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const dleft=d=>Math.ceil((new Date(d+'T00:00')-new Date(T+'T00:00'))/864e5);
+const SUR='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
+let S,tab='home',F={st:'all',mt:'q',q:'',mk:'',mg:'',ti:0};
+const sample=()=>({dark:null,subjects:[{id:'s1',n:'الرياضيات',c:'#A8C5A0',x:1}],tasks:[{id:uid(),s:'s1',t:'حل تمارين الفصل الأول',d:T,p:'عالية',done:0,x:1},{id:uid(),s:'s1',t:'مراجعة القوانين',d:T,p:'متوسطة',done:0,x:1}],rev:[{id:uid(),s:'s1',day:0,tm:'18:00',x:1}],exams:[{id:uid(),s:'s1',d:iso(new Date(Date.now()+12*864e5)),x:1}],
+quran:[{id:uid(),n:'الملك',ty:'حفظ',pos:'آية 10',pct:30,st:'جاري',nt:'',x:1}],goal:{txt:'5 آيات حفظ يوميًا',tg:5,log:{}},
+media:[{id:uid(),t:'فيلم تجريبي',k:'فيلم',g:'دراما',r:4,st:'q',nt:'',x:1},{id:uid(),t:'مسلسل تجريبي',k:'مسلسل',g:'كوميديا',r:0,st:'w',se:1,ep:3,nt:'',x:1}],
+habits:[{id:'h1',n:'الاستيقاظ المبكر',i:'⏰',tm:'06:00',days:[0,1,2,3,4,5,6],x:1},{id:'h2',n:'القراءة',i:'📖',tm:'',days:[0,1,2,3,4,5,6],x:1},{id:'h3',n:'الرياضة',i:'🏃',tm:'17:00',days:[1,3,5],x:1}],log:{},
+tables:[{id:'t1',n:'خطتي الأسبوعية',cols:['اليوم','النشاط'],rows:[['الأحد','زيارة العائلة'],['الإثنين','']],x:1}],appts:[{id:uid(),t:'موعد تجريبي',dt:iso(new Date(Date.now()+2*864e5))+'T10:00',x:1}]});
+try{S=JSON.parse(localStorage.getItem('rw'))}catch(_){}S=S||sample();
+const save=()=>{try{localStorage.setItem('rw',JSON.stringify(S))}catch(_){}};
+const bar=p=>`<div class=bar><i style="width:${Math.min(100,p||0)}%"></i></div>`;
+const sj=id=>S.subjects.find(s=>s.id==id)||{n:'—',c:'#ccc'};
+function ask(title,fs,cb,del){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div><h3>${title}</h3>${fs.map((f,i)=>`<label class=m>${f.l}</label>`+(f.t=='select'?`<select id=f${i}>${f.o.map(([v,l])=>`<option value="${e(v)}" ${v==f.v?'selected':''}>${e(l)}</option>`).join('')}</select>`:f.t=='area'?`<textarea id=f${i} rows=3>${e(f.v)}</textarea>`:f.t=='days'?`<div id=f${i}>${DN.map((d,j)=>`<label class=chip><input type=checkbox style="width:16px;height:16px;margin:0 0 0 4px" value=${j} ${(f.v||[]).includes(j)?'checked':''}>${d}</label>`).join('')}</div>`:`<input id=f${i} type="${f.t||'text'}" value="${e(f.v)}">`)).join('')}<div style="display:flex;gap:8px"><button class=chip style="flex:1" id=sv>حفظ</button><button class=chip style="flex:1" id=cn>إلغاء</button>${del?'<button class=chip style="background:#e8a4a4" id=dl>حذف</button>':''}</div></div>`;document.body.append(o);const cl=()=>o.remove();o.querySelector('#cn').onclick=cl;
+o.querySelector('#sv').onclick=()=>{const v=fs.map((f,i)=>{const el=o.querySelector('#f'+i);return f.t=='days'?[...el.querySelectorAll('input:checked')].map(x=>+x.value):f.t=='number'?+el.value:el.value});cl();cb(v)};
+if(del)o.querySelector('#dl').onclick=function(){if(this.dataset.a){cl();del()}else{this.dataset.a=1;this.textContent='تأكيد الحذف؟'}}}
+function toast(msg,undo){const t=document.getElementById('toast');t.style.display='flex';t.innerHTML=`<span>${msg}</span>`+(undo?'<b id=ud style="text-decoration:underline">تراجع</b>':'');if(undo)t.querySelector('#ud').onclick=()=>{undo();t.style.display='none'};setTimeout(()=>t.style.display='none',5000)}
+function remove(col,id,hook){const i=S[col].findIndex(x=>x.id==id),it=S[col][i];S[col].splice(i,1);save();go();toast('تم الحذف',()=>{S[col].splice(i,0,it);save();go()})}
+function edit(col,id,title,fs,pre,after){const it=id?S[col].find(x=>x.id==id):Object.assign({id:uid()},pre||{});ask(title,fs.map(f=>({...f,v:it[f.k]??f.v??''})),v=>{fs.forEach((f,i)=>it[f.k]=v[i]);if(after)after(it);if(!id)S[col].push(it);save();go()},id?()=>remove(col,id):0)}
+const hf=(d)=>S.habits.filter(h=>h.days.includes(new Date(d+'T00:00').getDay()));
+const hd=d=>hf(d).filter(h=>(S.log[d]||[]).includes(h.id)).length;
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+function hstreak(){let c=0;for(let i=0;i<365;i++){const d=ago(i),n=hf(d).length;if(!n)continue;if(hd(d)==n)c++;else if(i)break}return c}
+function qstreak(){let c=0;for(let i=0;i<365;i++){if((S.goal.log[ago(i)]||0)>0)c++;else if(i)break}return c}
+const pctT=l=>l.length?Math.round(l.filter(t=>t.done).length/l.length*100):0;
+const nextAppt=()=>S.appts.filter(a=>a.dt>=T).sort((a,b)=>a.dt<b.dt?-1:1)[0];
+const TABS=[['home','🏠','الرئيسية'],['study','📚','الدراسة'],['quran','📖','القرآن'],['media','🎬','أفلام ومسلسلات'],['rt','✅','روتيني اليومي'],['sch','🗓️','جدولي']];
+const TT={home:'روتيني',study:'الدراسة',quran:'القرآن',media:'أفلام ومسلسلات',rt:'روتيني اليومي',sch:'جدولي الخاص'};
+function go(t){if(t)tab=t;document.getElementById('nav').innerHTML=TABS.map(([k,i,l])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')"><b>${i}</b>${l}</button>`).join('');document.getElementById('ttl').textContent=TT[tab];document.getElementById('fab').style.display=tab=='home'?'none':'block';document.getElementById('m').innerHTML=V[tab]();
+const th=S.dark;if(th)document.documentElement.dataset.theme=th;else delete document.documentElement.dataset.theme}
+const chips=(k,arr)=>arr.map(([v,l])=>`<button class="chip ${F[k]==v?'on':''}" onclick="F['${k}']='${v}';go()">${l}</button>`).join('');
+const V={
+home(){const td=S.tasks.filter(t=>!t.done&&t.d&&t.d<=T),g=S.goal.log[T]||0,hn=hf(T).length,a=nextAppt();
+const H=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{dateStyle:'long'}).format(new Date()),G=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+return `<div class=c style="background:var(--g)"><h3>أهلًا بك 👋</h3>${G}<div class=m style="color:inherit">${H}</div></div>
+<div class=c onclick="go('study')"><h3>📚 مهام الدراسة اليوم</h3>${td.length?td.map(t=>`<div class=r onclick="event.stopPropagation()"><input type=checkbox onchange="tg('tasks','${t.id}')"><span>${e(t.t)}<br><small class=m>${e(sj(t.s).n)}</small></span></div>`).join(''):'<span class=m>لا مهام مستحقة 🎉</span>'}</div>
+<div class=c onclick="go('quran')"><h3>📖 هدف القرآن</h3>${e(S.goal.txt)}${bar(g/S.goal.tg*100)}<small class=m>${g} من ${S.goal.tg} اليوم</small></div>
+<div class=c onclick="go('rt')"><h3>✅ الروتين اليومي</h3>${hd(T)} من ${hn}${bar(hn?hd(T)/hn*100:0)}</div>
+<div class=c onclick="go('sch')"><h3>🗓️ أقرب موعد</h3>${a?e(a.t)+' — '+a.dt.replace('T',' '):'<span class=m>لا مواعيد قادمة</span>'}</div>`},
+study(){const L=S.tasks.filter(t=>F.st=='all'||(F.st=='open'?!t.done:t.done)),ex=[...S.exams].sort((a,b)=>a.d<b.d?-1:1);
+return `<div>${S.subjects.map(s=>`<button class=chip style="border-right:6px solid ${s.c}" onclick="edit('subjects','${s.id}','تعديل المادة',[{k:'n',l:'الاسم'},{k:'c',l:'اللون',t:'color'}])">${e(s.n)} ${pctT(S.tasks.filter(t=>t.s==s.id))}%</button>`).join('')}<button class=chip onclick="edit('subjects',0,'مادة جديدة',[{k:'n',l:'الاسم'},{k:'c',l:'اللون',t:'color',v:'#A8C5A0'}])">+ مادة</button></div>
+<div class=c><h3>التقدم الإجمالي ${pctT(S.tasks)}%</h3>${bar(pctT(S.tasks))}</div>
+<div>${chips('st',[['all','الكل'],['open','غير مكتملة'],['done','مكتملة']])}</div>
+<div class=c>${L.map(t=>`<div class=r><input type=checkbox ${t.done?'checked':''} onchange="tg('tasks','${t.id}')"><span class=dot style="background:${sj(t.s).c}"></span><span onclick="et('${t.id}')" style="${t.done?'text-decoration:line-through;opacity:.6':''}">${e(t.t)}<br><small class=m>${e(sj(t.s).n)} · ${t.d||''} · ${t.p}</small></span></div>`).join('')||'<span class=m>لا مهام</span>'}</div>
+<div class=c><h3>جدول المراجعة الأسبوعي <button class=s onclick="er()">+</button></h3>${S.rev.map(r=>`<div class=r onclick="er('${r.id}')"><span>${DN[r.day]} ${r.tm}</span><span>${e(sj(r.s).n)}</span></div>`).join('')}</div>
+<div class=c><h3>الاختبارات <button class=s onclick="ee()">+</button></h3>${ex.map(x=>`<div class=r onclick="ee('${x.id}')"><span>${e(sj(x.s).n)}<br><small class=m>${x.d}</small></span><b>${dleft(x.d)>=0?dleft(x.d)+' يوم':'انتهى'}</b></div>`).join('')}</div>`},
+quran(){const g=S.goal.log[T]||0;return `<div class=c><h3>الهدف اليومي: ${e(S.goal.txt)}</h3>${bar(g/S.goal.tg*100)}<div class=r><span>اليوم: ${g}/${S.goal.tg} · 🔥 ${qstreak()} يوم متتالي</span><button class=s onclick="S.goal.log[T]=(S.goal.log[T]||0)+1;save();go()">+1</button><button class=s onclick="S.goal.log[T]=Math.max(0,(S.goal.log[T]||0)-1);save();go()">−1</button><button class=s onclick="eg()">✏️</button></div>
+<div style="display:flex;gap:3px;align-items:end;height:40px">${[6,5,4,3,2,1,0].map(i=>`<i style="flex:1;background:var(--g);border-radius:4px;height:${Math.min(100,(S.goal.log[ago(i)]||0)/S.goal.tg*100)}%;min-height:3px"></i>`).join('')}</div></div>`+
+S.quran.map(q=>`<div class=c onclick="eq('${q.id}')"><b>${e(q.n)}</b> <span class=chip>${q.ty}</span><span class=chip>${q.st}</span>${bar(q.pct)}<small class=m>${q.pct}% · آخر موضع: ${e(q.pos)} ${e(q.nt)}</small></div>`).join('')},
+media(){const L=S.media.filter(m=>m.st==F.mt&&(!F.q||m.t.includes(F.q))&&(!F.mk||m.k==F.mk)&&(!F.mg||m.g==F.mg)),gs=[...new Set(S.media.map(m=>m.g).filter(Boolean))];
+return `<div>${chips('mt',[['q','قائمة الانتظار'],['w','نشاهد حاليًا'],['d','شاهدتُه']])}</div><input placeholder="🔍 بحث بالعنوان" value="${e(F.q)}" oninput="F.q=this.value;go();var i=document.querySelector('input[placeholder]');i.focus();i.setSelectionRange(99,99)">
+<select onchange="F.mk=this.value;go()"><option value="">كل الأنواع</option><option ${F.mk=='فيلم'?'selected':''}>فيلم</option><option ${F.mk=='مسلسل'?'selected':''}>مسلسل</option></select><select onchange="F.mg=this.value;go()"><option value="">كل التصنيفات</option>${gs.map(g=>`<option ${F.mg==g?'selected':''}>${e(g)}</option>`).join('')}</select>`+
+L.map(m=>`<div class=c><div onclick="em('${m.id}')"><b>${e(m.t)}</b> <span class=chip>${m.k}</span> <span class=chip>${e(m.g)}</span><br>${'★'.repeat(m.r)}${'☆'.repeat(5-m.r)} ${m.k=='مسلسل'?`<small class=m>م${m.se||1} ح${m.ep||1}</small>`:''}<br><small class=m>${e(m.nt)}</small></div><div style="margin-top:6px">${['q','w','d'].filter(s=>s!=m.st).map(s=>`<button class=s onclick="mv('${m.id}','${s}')">← ${{q:'الانتظار',w:'نشاهد',d:'شاهدته'}[s]}</button> `).join('')}</div></div>`).join('')||'<p class=m>لا عناصر</p>'},
+rt(){const L=hf(T),n=L.length,done=hd(T);return `<div class=c><h3>اليوم: ${done} من ${n}</h3>${bar(n?done/n*100:0)}<small class=m>🔥 سلسلة الالتزام: ${hstreak()} يوم</small></div>
+<div class=c>${L.map(h=>`<div class=r><input type=checkbox ${(S.log[T]||[]).includes(h.id)?'checked':''} onchange="hc('${h.id}')"><span style="font-size:22px">${h.i}</span><span onclick="eh('${h.id}')">${e(h.n)}<br><small class=m>${h.tm||''}</small></span></div>`).join('')||'<span class=m>لا عادات لليوم</span>'}</div>
+<div class=c><h3>الأسبوع</h3><div style="display:flex;gap:4px;align-items:end;height:70px">${[6,5,4,3,2,1,0].map(i=>{const d=ago(i),k=hf(d).length,p=k?hd(d)/k*100:0;return `<div style="flex:1;text-align:center"><i style="display:block;background:var(--g);border-radius:4px;height:${Math.max(3,p*.5)}px"></i><small class=m>${DN[new Date(d+'T00:00').getDay()].slice(0,3)}</small></div>`}).join('')}</div></div>
+<div class=c><h3>كل العادات</h3>${S.habits.map(h=>`<div class=r onclick="eh('${h.id}')"><span>${h.i} ${e(h.n)}</span><small class=m>${h.days.length==7?'يوميًا':h.days.map(d=>DN[d]).join('، ')}</small></div>`).join('')}</div><p class=m>ملاحظة: التذكيرات بالإشعارات غير متاحة في نسخة الويب؛ الوقت يُحفظ للعرض فقط.</p>`},
+sch(){const t=S.tables[F.ti]||S.tables[0];return `<div class=c><h3>المواعيد <button class=s onclick="ea()">+</button></h3>${[...S.appts].sort((a,b)=>a.dt<b.dt?-1:1).map(a=>`<div class=r onclick="ea('${a.id}')"><span>${e(a.t)}</span><small class=m>${a.dt.replace('T',' ')}</small></div>`).join('')}</div>
+<div>${S.tables.map((x,i)=>`<button class="chip ${i==F.ti?'on':''}" onclick="F.ti=${i};go()">${e(x.n)}</button>`).join('')}<button class=chip onclick="S.tables.push({id:uid(),n:'جدول جديد',cols:['العمود 1','العمود 2'],rows:[['','']]});F.ti=S.tables.length-1;save();go()">+ جدول</button></div>
+${t?`<div class="c tb"><table><tr>${t.cols.map((c,j)=>`<th onclick="ec(${j})">${e(c)}</th>`).join('')}</tr>${t.rows.map((r,i)=>`<tr>${r.map((c,j)=>{const o=typeof c=='object'?c:{v:c};return `<td onclick="ecell(${i},${j})" style="${o.c?'background:'+o.c:''}">${e(o.v)}</td>`}).join('')}</tr>`).join('')}</table></div>
+<button class=chip onclick="t=S.tables[F.ti];t.rows.push(t.cols.map(()=>''));save();go()">+ صف</button><button class=chip onclick="t=S.tables[F.ti];t.cols.push('عمود');t.rows.forEach(r=>r.push(''));save();go()">+ عمود</button><button class=chip onclick="rn()">✏️ اسم الجدول</button><button class=chip onclick="dt()">🗑️ حذف</button>`:''}`}};
+function tg(c,id){const t=S[c].find(x=>x.id==id);t.done=t.done?0:1;save();go()}
+function hc(id){const l=S.log[T]=S.log[T]||[],i=l.indexOf(id);i<0?l.push(id):l.splice(i,1);save();go()}
+function mv(id,s){S.media.find(x=>x.id==id).st=s;save();go()}
+const so=()=>S.subjects.map(s=>[s.id,s.n]);
+function et(id){edit('tasks',id,'مهمة',[{k:'s',l:'المادة',t:'select',o:so()},{k:'t',l:'العنوان'},{k:'d',l:'الاستحقاق',t:'date'},{k:'p',l:'الأولوية',t:'select',o:['عالية','متوسطة','منخفضة'].map(x=>[x,x]),v:'متوسطة'}],{done:0})}
+function er(id){edit('rev',id,'مراجعة',[{k:'s',l:'المادة',t:'select',o:so()},{k:'day',l:'اليوم',t:'select',o:DN.map((d,i)=>[i,d])},{k:'tm',l:'الوقت',t:'time',v:'18:00'}],0,x=>x.day=+x.day)}
+function ee(id){edit('exams',id,'اختبار',[{k:'s',l:'المادة',t:'select',o:so()},{k:'d',l:'التاريخ',t:'date'}])}
+function eq(id){edit('quran',id,'عنصر قرآن',[{k:'n',l:'السورة/الجزء',t:'select',o:[...SUR.map((s,i)=>[s,(i+1)+'. '+s]),...Array.from({length:30},(_,i)=>['الجزء '+(i+1),'الجزء '+(i+1)])]},{k:'ty',l:'النوع',t:'select',o:[['قراءة','قراءة'],['حفظ','حفظ']]},{k:'pos',l:'آخر موضع (آية/صفحة)'},{k:'pct',l:'التقدم %',t:'number',v:0},{k:'st',l:'الحالة',t:'select',o:[['جاري','جاري'],['مكتمل','مكتمل']]},{k:'nt',l:'ملاحظات',t:'area'}])}
+function eg(){ask('الهدف',[{l:'وصف الهدف',v:S.goal.txt},{l:'الكمية اليومية',t:'number',v:S.goal.tg}],v=>{S.goal.txt=v[0];S.goal.tg=+v[1]||1;save();go()})}
+function em(id){edit('media',id,'عنصر',[{k:'t',l:'العنوان'},{k:'k',l:'النوع',t:'select',o:[['فيلم','فيلم'],['مسلسل','مسلسل']]},{k:'g',l:'التصنيف (أكشن، دراما...)'},{k:'r',l:'التقييم (0-5)',t:'number',v:0},{k:'se',l:'الموسم (للمسلسل)',t:'number',v:1},{k:'ep',l:'الحلقة',t:'number',v:1},{k:'nt',l:'ملاحظات',t:'area'}],{st:F.mt})}
+function eh(id){edit('habits',id,'عادة',[{k:'n',l:'الاسم'},{k:'i',l:'أيقونة (إيموجي)',v:'⭐'},{k:'tm',l:'الوقت (اختياري)',t:'time'},{k:'days',l:'الأيام',t:'days',v:[0,1,2,3,4,5,6]}])}
+function ea(id){edit('appts',id,'موعد',[{k:'t',l:'العنوان'},{k:'dt',l:'التاريخ والوقت',t:'datetime-local'}])}
+function ec(j){const t=S.tables[F.ti];ask('العمود',[{l:'العنوان',v:t.cols[j]}],v=>{t.cols[j]=v[0];save();go()},()=>{t.cols.splice(j,1);t.rows.forEach(r=>r.splice(j,1));save();go()})}
+function ecell(i,j){const t=S.tables[F.ti],c=t.rows[i][j],o=typeof c=='object'?c:{v:c};ask('خانة',[{l:'النص',v:o.v},{l:'لون (اختياري)',t:'color',v:o.c||'#DDE8D5'},{l:'مسح اللون',t:'select',o:[['0','لا'],['1','نعم']]}],v=>{t.rows[i][j]={v:v[0],c:v[2]=='1'?'':v[1]==='#dde8d5'&&!o.c?'':v[1]};save();go()},()=>{t.rows.splice(i,1);save();go()})}
+function rn(){const t=S.tables[F.ti];ask('اسم الجدول',[{l:'الاسم',v:t.n}],v=>{t.n=v[0];save();go()})}
+function dt(){const t=S.tables[F.ti];ask('حذف الجدول '+e(t.n)+'؟',[],()=>{S.tables.splice(F.ti,1);F.ti=0;save();go()})}
+function add(){({study:()=>et(),quran:()=>eq(),media:()=>em(),rt:()=>eh(),sch:()=>{S.tables.push({id:uid(),n:'جدول جديد',cols:['العمود 1','العمود 2'],rows:[['','']]});F.ti=S.tables.length-1;save();go()}})[tab]()}
+function settings(){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div><h3>الإعدادات</h3><button class=chip id=a>🌓 الوضع: تلقائي/فاتح/داكن</button><button class=chip id=b>مسح بيانات الأمثلة</button><button class=chip id=c>تصدير نسخة احتياطية</button><button class=chip id=d>استيراد نسخة</button><textarea id=j rows=5 placeholder="نص JSON"></textarea><button class=chip id=x>إغلاق</button></div>`;document.body.append(o);const q=s=>o.querySelector(s);
+q('#x').onclick=()=>o.remove();q('#a').onclick=()=>{S.dark=S.dark==null?'light':S.dark=='light'?'dark':null;save();go()};
+q('#b').onclick=()=>{['subjects','tasks','rev','exams','quran','media','habits','tables','appts'].forEach(k=>S[k]=S[k].filter(x=>!x.x));save();o.remove();go();toast('تم المسح')};
+q('#c').onclick=()=>{q('#j').value=JSON.stringify(S);q('#j').select();try{document.execCommand('copy');toast('تم النسخ — احفظه في مكان آمن')}catch(_){}};
+q('#d').onclick=()=>{try{const v=JSON.parse(q('#j').value);if(!v.tasks)throw 0;S=v;save();o.remove();go();toast('تم الاستيراد')}catch(_){toast('نص غير صالح')}}}
+go();
+</script></body></html>
